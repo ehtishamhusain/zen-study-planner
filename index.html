@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenStudy | Premium Study Planner & Mindfulness App</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- App Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <i data-lucide="sparkles" class="accent-sparkle"></i>
+        </div>
+        <span class="brand-name">ZenStudy</span>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <button class="nav-item active" data-tab="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="todo">
+          <i data-lucide="check-square"></i>
+          <span>Study Tasks</span>
+        </button>
+        <button class="nav-item" data-tab="pomodoro">
+          <i data-lucide="timer"></i>
+          <span>Pomodoro</span>
+        </button>
+        <button class="nav-item" data-tab="stopwatch">
+          <i data-lucide="stopwatch"></i>
+          <span>Stopwatch</span>
+        </button>
+        <button class="nav-item" data-tab="quiz">
+          <i data-lucide="brain-circuit"></i>
+          <span>Quiz Generator</span>
+        </button>
+        <button class="nav-item" data-tab="flashcards">
+          <i data-lucide="layers"></i>
+          <span>Flashcards</span>
+        </button>
+        <button class="nav-item" data-tab="stress">
+          <i data-lucide="heart"></i>
+          <span>Zen Zone</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sound-toggle-btn" id="soundToggle">
+          <i data-lucide="volume-2" id="soundIcon"></i>
+          <span>Sound Effects</span>
+        </div>
+        <div class="theme-info">
+          <i data-lucide="moon"></i>
+          <span>Dark Mode Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Sticky Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1 id="headerTitle">Welcome, Scholar</h1>
+          <p id="headerSubtitle" class="text-secondary">Ready for another productive session?</p>
+        </div>
+        <div class="header-right">
+          <div class="quick-stats">
+            <div class="stat-bubble" title="Tasks completed today">
+              <i data-lucide="check-circle" class="color-success"></i>
+              <span id="headerTasksCount">0</span>
+            </div>
+            <div class="stat-bubble" title="Focus time completed today">
+              <i data-lucide="flame" class="color-warning"></i>
+              <span id="headerFocusTime">0m</span>
+            </div>
+          </div>
+          <div class="date-time-widget">
+            <span id="currentDate">June 30, 2026</span>
+            <span id="currentTime" class="time-glowing">12:00 PM</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- App Views Wrapper -->
+      <div class="views-wrapper">
+        
+        <!-- View: Dashboard -->
+        <section id="view-dashboard" class="view-pane active">
+          <div class="dashboard-grid">
+            
+            <!-- Welcome Hero -->
+            <div class="dashboard-hero col-span-3">
+              <div class="hero-content">
+                <h2>Elevate Your Focus & Mind</h2>
+                <p>Welcome to your personal learning dashboard. Plan your sessions, test your knowledge, check off goals, and relax your mind when it's time to recharge.</p>
+                <div class="hero-actions">
+                  <button class="btn btn-primary" id="dashboardStartFocusBtn">
+                    <i data-lucide="play"></i> Start 25min Session
+                  </button>
+                  <button class="btn btn-secondary" id="dashboardQuickQuizBtn">
+                    <i data-lucide="help-circle"></i> Quick Quiz
+                  </button>
+                </div>
+              </div>
+              <div class="hero-visual">
+                <!-- Abstract rotating decorative circles -->
+                <div class="rotating-ring ring-1"></div>
+                <div class="rotating-ring ring-2"></div>
+                <div class="visual-badge">
+                  <i data-lucide="hourglass" class="pulse-icon"></i>
+                  <span>Focus Mode</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Todo Tracker -->
+            <div class="card glass-card col-span-2">
+              <div class="card-header">
+                <h3>Today's Focus Tasks</h3>
+                <button class="btn-text" id="dashboardGoTasksBtn">Manage Tasks <i data-lucide="chevron-right"></i></button>
+              </div>
+              <div class="card-body">
+                <div class="mini-task-list" id="dashboardTaskList">
+                  <!-- Dynamic task items -->
+                  <div class="empty-state">
+                    <i data-lucide="smile"></i>
+                    <p>All clean! Ready to add new study goals?</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Timer Stats -->
+            <div class="card glass-card">
+              <div class="card-header">
+                <h3>Timer Widget</h3>
+              </div>
+              <div class="card-body centered-flex">
+                <div class="dashboard-timer-display">
+                  <div class="dash-timer-time" id="dashTimerDisplay">25:00</div>
+                  <div class="dash-timer-label" id="dashTimerLabel">Work Session</div>
+                  <button class="btn btn-sm btn-outline mt-3" id="dashTimerPlayBtn">
+                    <i data-lucide="play" id="dashTimerPlayIcon"></i> Start
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiz Generator Widget -->
+            <div class="card glass-card col-span-1">
+              <div class="card-header">
+                <h3>Quick Quiz</h3>
+              </div>
+              <div class="card-body">
+                <p class="text-sm text-secondary mb-3">Test your memory on any custom topic instantly.</p>
+                <div class="flex-column gap-2">
+                  <input type="text" id="dashQuizTopicInput" class="input-control" placeholder="Enter topic (e.g. Science)">
+                  <button class="btn btn-primary btn-block" id="dashQuizGenerateBtn">
+                    <i data-lucide="cpu"></i> Generate Test
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mindfulness Zen Widget -->
+            <div class="card glass-card col-span-2">
+              <div class="card-header">
+                <h3>Zen Quote & Breath</h3>
+              </div>
+              <div class="card-body stress-widget-body">
+                <div class="quote-container">
+                  <p id="dashboardQuote">"Act as if what you do makes a difference. It does."</p>
+                  <span id="dashboardQuoteAuthor">- William James</span>
+                </div>
+                <div class="stress-quick-breath">
+                  <button class="btn btn-outline btn-sm btn-block" id="dashBreathBtn">
+                    <i data-lucide="wind"></i> Start 2-Minute Breathing Exercise
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+
+        <!-- View: Todo List -->
+        <section id="view-todo" class="view-pane">
+          <div class="todo-layout">
+            <div class="todo-sidebar">
+              <div class="card glass-card">
+                <div class="card-header">
+                  <h3>New Task</h3>
+                </div>
+                <div class="card-body">
+                  <form id="todoForm" class="todo-form">
+                    <div class="form-group">
+                      <label for="todoTitle">Task Title</label>
+                      <input type="text" id="todoTitle" class="input-control" placeholder="e.g. Read Physics Chapter 3" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="todoSubject">Subject / Category</label>
+                      <input type="text" id="todoSubject" class="input-control" placeholder="e.g. Physics, Biology" required>
+                    </div>
+                    <div class="form-row">
+                      <div class="form-group flex-1">
+                        <label for="todoPriority">Priority</label>
+                        <select id="todoPriority" class="input-control">
+                          <option value="low">Low</option>
+                          <option value="medium" selected>Medium</option>
+                          <option value="high">High</option>
+                        </select>
+                      </div>
+                      <div class="form-group flex-1">
+                        <label for="todoDueDate">Due Date</label>
+                        <input type="date" id="todoDueDate" class="input-control">
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="checkbox-container">
+                        <input type="checkbox" id="todoAddReminder">
+                        <span class="checkbox-checkmark"></span>
+                        Set Notification Reminder
+                      </label>
+                    </div>
+                    <div class="form-group hidden-field" id="todoReminderTimeGroup">
+                      <label for="todoReminderTime">Reminder Time</label>
+                      <input type="datetime-local" id="todoReminderTime" class="input-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                      <i data-lucide="plus"></i> Add Goal Task
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div class="todo-main flex-column gap-3">
+              <div class="filter-bar card glass-card">
+                <div class="filter-tabs">
+                  <button class="filter-tab active" data-filter="all">All Goals</button>
+                  <button class="filter-tab" data-filter="pending">Pending</button>
+                  <button class="filter-tab" data-filter="completed">Completed</button>
+                </div>
+                <div class="filter-actions">
+                  <select id="todoSortSelect" class="input-control input-sm">
+                    <option value="dueDate">Sort by Due Date</option>
+                    <option value="priority">Sort by Priority</option>
+                    <option value="subject">Sort by Subject</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="task-list-container" id="todoList">
+                <!-- Dynamic Tasks load here -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Pomodoro Timer -->
+        <section id="view-pomodoro" class="view-pane">
+          <div class="pomodoro-layout text-center">
+            <div class="card glass-card max-w-md mx-auto pomodoro-card">
+              <div class="timer-mode-tabs">
+                <button class="mode-tab active" data-mode="work">Work (25m)</button>
+                <button class="mode-tab" data-mode="short">Short Break (5m)</button>
+                <button class="mode-tab" data-mode="long">Long Break (15m)</button>
+              </div>
+
+              <div class="timer-radial-container">
+                <svg class="progress-ring" width="280" height="280">
+                  <circle class="progress-ring-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="12" fill="transparent" r="120" cx="140" cy="140" />
+                  <circle class="progress-ring-bar" id="pomoProgressRing" stroke="var(--color-pomo)" stroke-width="12" stroke-dasharray="753.98" stroke-dashoffset="0" stroke-linecap="round" fill="transparent" r="120" cx="140" cy="140" />
+                </svg>
+                <div class="timer-text-overlay">
+                  <div class="timer-digits" id="pomoTimeDisplay">25:00</div>
+                  <div class="timer-label" id="pomoLabel">Stay Focused</div>
+                </div>
+              </div>
+
+              <div class="timer-controls">
+                <button class="btn btn-lg btn-outline" id="pomoResetBtn">
+                  <i data-lucide="rotate-ccw"></i>
+                </button>
+                <button class="btn btn-lg btn-primary btn-play" id="pomoPlayBtn">
+                  <i data-lucide="play" id="pomoPlayIcon"></i>
+                </button>
+                <button class="btn btn-lg btn-outline" id="pomoSkipBtn" title="Skip Session">
+                  <i data-lucide="skip-forward"></i>
+                </button>
+              </div>
+
+              <div class="timer-settings">
+                <button class="btn-text" id="pomoCustomSettingsBtn">
+                  <i data-lucide="settings"></i> Custom Durations
+                </button>
+                <div class="custom-pomo-inputs hidden-field" id="pomoSettingsFields">
+                  <div class="flex gap-2 mt-3">
+                    <div class="flex-1">
+                      <label class="text-xs">Work</label>
+                      <input type="number" id="pomoCustomWork" class="input-control input-sm" value="25" min="1" max="120">
+                    </div>
+                    <div class="flex-1">
+                      <label class="text-xs">Short</label>
+                      <input type="number" id="pomoCustomShort" class="input-control input-sm" value="5" min="1" max="60">
+                    </div>
+                    <div class="flex-1">
+                      <label class="text-xs">Long</label>
+                      <input type="number" id="pomoCustomLong" class="input-control input-sm" value="15" min="1" max="60">
+                    </div>
+                  </div>
+                  <button class="btn btn-xs btn-primary mt-2" id="pomoApplySettingsBtn">Apply</button>
+                </div>
+              </div>
+
+              <div class="pomo-sessions-completed mt-4">
+                <span class="text-secondary text-sm">Focus Sessions Completed Today:</span>
+                <div class="sessions-dots" id="sessionsDotsContainer">
+                  <!-- filled with dots based on stats -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Stopwatch -->
+        <section id="view-stopwatch" class="view-pane">
+          <div class="stopwatch-layout max-w-md mx-auto">
+            <div class="card glass-card text-center">
+              <div class="stopwatch-digits-container">
+                <span class="sw-digits" id="swDigits">00:00.00</span>
+              </div>
+              <p class="text-secondary mt-1 mb-4">Track precise interval durations</p>
+
+              <div class="timer-controls">
+                <button class="btn btn-lg btn-outline" id="swLapResetBtn">Lap</button>
+                <button class="btn btn-lg btn-primary" id="swPlayBtn">
+                  <i data-lucide="play" id="swPlayIcon"></i>
+                </button>
+              </div>
+
+              <div class="lap-log-container mt-4">
+                <div class="card-header border-none padding-none mb-2">
+                  <h4>Laps Logged</h4>
+                  <button class="btn-text text-danger" id="swClearLapsBtn">Clear</button>
+                </div>
+                <div class="lap-list" id="swLapList">
+                  <div class="empty-state py-3">
+                    <p class="text-xs">No laps recorded yet</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Quiz Generator -->
+        <section id="view-quiz" class="view-pane">
+          <div class="quiz-layout max-w-2xl mx-auto">
+            
+            <!-- Screen 1: Generator Setup -->
+            <div class="quiz-screen" id="quiz-screen-setup">
+              <div class="card glass-card">
+                <div class="card-header">
+                  <h3>AI Topic Quiz Generator</h3>
+                </div>
+                <div class="card-body">
+                  <p class="mb-4 text-secondary">Enter any subject, academic topic, or keyword. The generator will programmatically build a custom, interactive multi-question review quiz for you.</p>
+                  
+                  <div class="form-group">
+                    <label for="quizTopicInput">Study Topic / Subject</label>
+                    <input type="text" id="quizTopicInput" class="input-control input-lg" placeholder="e.g., Photosynthesis, JavaScript, World War II, Calculus">
+                    <div class="input-suggestions mt-2">
+                      <span class="suggestion-tag">Photosynthesis</span>
+                      <span class="suggestion-tag">JavaScript</span>
+                      <span class="suggestion-tag">Human Biology</span>
+                      <span class="suggestion-tag">World History</span>
+                      <span class="suggestion-tag">Databases</span>
+                    </div>
+                  </div>
+
+                  <div class="form-row mt-3">
+                    <div class="form-group flex-1">
+                      <label for="quizNumQuestions">Number of Questions</label>
+                      <select id="quizNumQuestions" class="input-control">
+                        <option value="5" selected>5 Questions</option>
+                        <option value="8">8 Questions</option>
+                        <option value="10">10 Questions</option>
+                      </select>
+                    </div>
+                    <div class="form-group flex-1">
+                      <label for="quizDifficulty">Difficulty Level</label>
+                      <select id="quizDifficulty" class="input-control">
+                        <option value="easy">Easy Review</option>
+                        <option value="medium" selected>Standard</option>
+                        <option value="hard">Deep Challenge</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button class="btn btn-primary btn-block btn-lg mt-4" id="quizStartBtn">
+                    <i data-lucide="cpu"></i> Construct Quiz Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen 2: Active Test Panel -->
+            <div class="quiz-screen hidden-field" id="quiz-screen-test">
+              <div class="card glass-card">
+                <div class="quiz-header-bar">
+                  <span class="quiz-title-badge" id="quizTopicTitle">Photosynthesis</span>
+                  <div class="quiz-progress-bar-container">
+                    <div class="quiz-progress-fill" id="quizProgressFill" style="width: 0%;"></div>
+                  </div>
+                  <span class="quiz-counter" id="quizCounterText">Q 1/5</span>
+                </div>
+                
+                <div class="quiz-body-panel">
+                  <div class="quiz-question-container">
+                    <h3 id="quizQuestionText">What is the primary product of photosynthesis?</h3>
+                  </div>
+
+                  <div class="quiz-options-list" id="quizOptionsList">
+                    <!-- Dynamic option buttons -->
+                  </div>
+
+                  <div class="quiz-explanation-box hidden-field" id="quizExplanationBox">
+                    <span class="explanation-title" id="quizExplanationTitle">Correct!</span>
+                    <p id="quizExplanationText">Explanation details go here.</p>
+                  </div>
+                </div>
+
+                <div class="quiz-footer-actions">
+                  <button class="btn btn-outline" id="quizQuitBtn">Quit Quiz</button>
+                  <button class="btn btn-primary hidden-field" id="quizNextBtn">Continue <i data-lucide="arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen 3: Results Summary -->
+            <div class="quiz-screen hidden-field" id="quiz-screen-results">
+              <div class="card glass-card text-center">
+                <div class="results-visual">
+                  <div class="results-score-ring">
+                    <span class="score-percent" id="resultsPercent">80%</span>
+                    <span class="score-digits" id="resultsCorrectFraction">4/5 Correct</span>
+                  </div>
+                </div>
+
+                <h3 class="mt-4" id="resultsGreeting">Exceptional Job!</h3>
+                <p class="text-secondary mt-1 mb-4" id="resultsMessage">You have demonstrated great retention on this topic.</p>
+
+                <div class="results-stats-row mb-4">
+                  <div class="result-stat-card">
+                    <span class="stat-num" id="resultsTopicName">Photosynthesis</span>
+                    <span class="stat-lbl">Topic</span>
+                  </div>
+                  <div class="result-stat-card">
+                    <span class="stat-num" id="resultsXP">+100 XP</span>
+                    <span class="stat-lbl">Points Earned</span>
+                  </div>
+                </div>
+
+                <div class="flex gap-2 justify-center">
+                  <button class="btn btn-outline" id="quizResultsHomeBtn">Back to Setup</button>
+                  <button class="btn btn-primary" id="quizResultsRetryBtn">Try Again</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- View: Flashcard Decks -->
+        <section id="view-flashcards" class="view-pane">
+          <div class="flashcards-layout">
+            
+            <!-- Mode 1: Decks List -->
+            <div class="deck-screen active" id="fc-screen-list">
+              <div class="fc-list-header mb-4">
+                <h2>Study Decks</h2>
+                <button class="btn btn-primary" id="fcOpenCreateModalBtn">
+                  <i data-lucide="plus"></i> New Deck
+                </button>
+              </div>
+
+              <div class="decks-grid" id="fcDecksContainer">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+
+            <!-- Mode 2: Deck Study Session -->
+            <div class="deck-screen hidden-field" id="fc-screen-study">
+              <div class="card glass-card max-w-lg mx-auto study-deck-card">
+                
+                <div class="study-header">
+                  <button class="btn-text" id="fcQuitStudyBtn">
+                    <i data-lucide="arrow-left"></i> Exit Deck
+                  </button>
+                  <span class="study-progress" id="fcStudyProgressText">Card 1 / 10</span>
+                </div>
+
+                <!-- 3D Card Flip Container -->
+                <div class="flashcard-container" id="flashcardContainer">
+                  <div class="flashcard" id="flashcardInner">
+                    <div class="flashcard-face flashcard-front">
+                      <div class="card-hint">Front Side</div>
+                      <div class="card-content-text" id="fcFrontText">What is a closure in JavaScript?</div>
+                      <div class="card-action-hint">Click Card to Flip</div>
+                    </div>
+                    <div class="flashcard-face flashcard-back">
+                      <div class="card-hint">Back Side</div>
+                      <div class="card-content-text" id="fcBackText">A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment).</div>
+                      <div class="card-action-hint">Click Card to Flip</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="study-card-actions text-center mt-4">
+                  <div class="study-view-prompt" id="fcStudyPromptText">Did you get this correct?</div>
+                  <div class="flex justify-center gap-3 mt-3">
+                    <button class="btn btn-outline-danger flex-1" id="fcFlagPracticeBtn">
+                      <i data-lucide="refresh-cw"></i> Need Practice
+                    </button>
+                    <button class="btn btn-outline-success flex-1" id="fcFlagMasteredBtn">
+                      <i data-lucide="check-circle2"></i> Mastered
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- View: Zen Zone Stress Reliever -->
+        <section id="view-stress" class="view-pane">
+          <div class="stress-layout">
+            
+            <!-- Zen Tabs -->
+            <div class="stress-tabs-bar mb-4">
+              <button class="stress-tab-btn active" data-stress-view="breathing">
+                <i data-lucide="wind"></i> Guided Box Breathing
+              </button>
+              <button class="stress-tab-btn" data-stress-view="bubbles">
+                <i data-lucide="gamepad-2"></i> Zen Bubble Pop
+              </button>
+            </div>
+
+            <!-- Zen Pane 1: Breathing -->
+            <div class="stress-pane active" id="stress-pane-breathing">
+              <div class="card glass-card max-w-md mx-auto text-center breathing-card">
+                <h3>Box Breathing Exercise</h3>
+                <p class="text-secondary text-sm mt-1 mb-4">Calm your nervous system and expand focus</p>
+
+                <div class="breathing-circle-container">
+                  <div class="breathing-circle" id="breathCircle"></div>
+                  <div class="breathing-instruction" id="breathInstruction">Ready</div>
+                  <div class="breathing-timer" id="breathTimer">0:00</div>
+                </div>
+
+                <div class="breathing-controls mt-4">
+                  <button class="btn btn-primary" id="breathStartBtn">
+                    <i data-lucide="play"></i> Begin Session
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zen Pane 2: Bubble Pop Game -->
+            <div class="stress-pane" id="stress-pane-bubbles">
+              <div class="card glass-card bubble-game-card">
+                <div class="game-header-bar">
+                  <div class="game-stats">
+                    <span class="game-stat"><i data-lucide="target"></i> Popped: <strong id="bubbleScore">0</strong></span>
+                  </div>
+                  <h3>Zen Bubble Pop</h3>
+                  <button class="btn btn-sm btn-outline" id="bubbleResetBtn">Reset Game</button>
+                </div>
+                <div class="canvas-container">
+                  <canvas id="bubbleCanvas" width="800" height="500"></canvas>
+                  <div class="canvas-instructions" id="canvasInstructions">
+                    <i data-lucide="mouse-pointer"></i>
+                    <p>Click floating bubbles to pop them and release tension</p>
+                    <button class="btn btn-primary btn-sm mt-2" id="canvasStartBtn">Start Popping</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Modal: Create New Flashcard Deck -->
+  <div class="modal-backdrop" id="fcDeckModal">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3>Create New Deck</h3>
+        <button class="btn-icon" id="fcCloseModalBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="fcDeckForm">
+          <div class="form-group">
+            <label for="fcDeckName">Deck Title</label>
+            <input type="text" id="fcDeckName" class="input-control" placeholder="e.g. JavaScript Closures" required>
+          </div>
+          <div class="form-group">
+            <label for="fcDeckDesc">Short Description</label>
+            <input type="text" id="fcDeckDesc" class="input-control" placeholder="e.g. Reviewing lexical scope rules">
+          </div>
+          
+          <div class="flashcard-editor-section mt-4">
+            <h4>Initial Cards</h4>
+            <div class="editor-cards-container" id="fcModalCardsContainer">
+              <!-- Cards fields dynamic addition -->
+              <div class="editor-card-row">
+                <div class="form-group flex-1">
+                  <label class="text-xs">Front (Question/Term)</label>
+                  <textarea class="input-control card-front-input" rows="2" placeholder="e.g. Closure" required></textarea>
+                </div>
+                <div class="form-group flex-1">
+                  <label class="text-xs">Back (Answer/Definition)</label>
+                  <textarea class="input-control card-back-input" rows="2" placeholder="e.g. Combination of function and lexical state" required></textarea>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-xs btn-outline mt-2" id="fcAddCardRowBtn">
+              <i data-lucide="plus"></i> Add Another Card
+            </button>
+          </div>
+
+          <div class="modal-footer mt-4">
+            <button type="button" class="btn btn-outline" id="fcCancelDeckBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create Deck</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Sound Engine script loads -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

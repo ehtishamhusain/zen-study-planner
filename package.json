@@ -1,0 +1,15 @@
+{
+  "name": "zen-study-planner",
+  "version": "1.0.0",
+  "description": "A premium study planner app with todo lists, pomodoro timer, quiz generator, flashcards, stopwatch, and zen stress relief tools.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
